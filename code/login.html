@@ -1,100 +1,273 @@
+
 <!DOCTYPE html>
 <!--
-  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  Windward Road Primary School Portal
+  Address: 143 Windward Rd, Kingston, Jamaica
+
   CIT2011 Web Programming - Group Assignment
-  Members / ID# / Lab (day & time):
-    Joel Bailey, 2403157, Friday 7-9
-    [Member 2 name], [ID#], [day/time]
-    [Member 3 name], [ID#], [day/time]
-    [Member 4 name], [ID#], [day/time]
-    [Member 5 name], [ID#], [day/time]
+
+  Group Member:
+  Joel Bailey, 2403157, Friday 7-9
+
   File: login.html
+  Purpose: Provides the login page for administrators,
+  teachers and authorized viewers.
 -->
+
 <html lang="en">
+
 <head>
+  <!-- Defines the character encoding used by the webpage -->
   <meta charset="UTF-8">
+
+  <!-- Makes the webpage responsive on mobile phones and computers -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sets the title displayed on the browser tab -->
   <title>Log in | Windward Road Primary School</title>
+
+  <!-- Links the external CSS file for styling the webpage -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
+
+<!--
+  Body contains all visible webpage content.
+  data-root and data-roles are custom attributes
+  that can be accessed by JavaScript.
+-->
 <body data-root="" data-roles="">
+
+  <!-- Allows keyboard and screen-reader users to skip navigation -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- ================= HEADER SECTION ================= -->
+  <!-- Contains the school branding and navigation menu -->
   <header class="site-header">
+
     <div class="container header-inner">
+
+      <!-- School logo and name; clicking it returns to the homepage -->
       <a class="brand" href="index.html">
+
+        <!-- Displays the letter W as the school logo -->
         <span class="brand-mark" aria-hidden="true">W</span>
+
+        <!-- Displays the school name and location -->
         <span class="brand-text">
           <strong>Windward Road Primary School</strong>
           <small>Kingston, Jamaica</small>
         </span>
+
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+      <!-- Button used to open and close the navigation menu -->
+      <button class="menu-toggle" id="menuToggle"
+        aria-expanded="false" aria-controls="mainNav">
+        Menu
+      </button>
+
+      <!-- Main navigation links -->
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+
         <ul>
+          <!-- Link to the homepage -->
           <li><a href="index.html">Home</a></li>
+
+          <!-- Link to the About Us page -->
           <li><a href="about.html">About Us</a></li>
+
+          <!-- Link to the Contact Us page -->
           <li><a href="contact.html">Contact Us</a></li>
-          <li><a class="nav-login" id="navAuth" href="login.html">Log in</a></li>
+
+          <!-- Link to the login page; JavaScript can update this link -->
+          <li>
+            <a class="nav-login" id="navAuth" href="login.html">
+              Log in
+            </a>
+          </li>
         </ul>
+
       </nav>
     </div>
   </header>
 
+  <!-- ================= MAIN CONTENT ================= -->
+  <!-- Contains the primary content of the login webpage -->
   <main id="main">
+
+    <!-- Displays the main page heading and description -->
     <section class="page-head">
       <div class="container">
+
+        <!-- Main heading of the login page -->
         <h1>Portal login</h1>
-        <p>One login for administrators, teachers and authorized viewers. Your account decides which pages open.</p>
+
+        <!-- Explains who can access the school portal -->
+        <p>
+          One login for administrators, teachers and authorized viewers.
+          Your account decides which pages open.
+        </p>
+
       </div>
     </section>
 
+    <!-- Container holding the login form and sample accounts -->
     <div class="container section login-layout">
+
+      <!-- ================= LOGIN FORM ================= -->
+      <!-- Panel containing the username and password fields -->
       <section class="panel" aria-labelledby="loginTitle">
+
         <h2 id="loginTitle">Log in</h2>
+
+        <!-- Displays additional information about the user's role when needed -->
         <p id="roleHint" class="hint" hidden></p>
+
+        <!-- Displays login errors or other important messages -->
         <div id="flash" class="flash" role="alert" hidden></div>
+
+        <!--
+          Login form.
+          novalidate disables the browser's automatic validation
+          so JavaScript can handle the validation process.
+        -->
         <form id="loginForm" novalidate>
+
+          <!-- Username input field -->
           <div class="field">
+
+            <!-- Label identifying the username field -->
             <label for="username">Username</label>
-            <input type="text" id="username" name="username" autocomplete="username" required>
+
+            <!-- Allows the user to enter their username -->
+            <input
+              type="text"
+              id="username"
+              name="username"
+              autocomplete="username"
+              required
+            >
+
+            <!-- Displays username validation errors -->
             <p class="field-error" id="usernameError"></p>
+
           </div>
+
+          <!-- Password input field -->
           <div class="field">
+
+            <!-- Label identifying the password field -->
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <!-- Allows the user to enter their password; characters are hidden -->
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            >
+
+            <!-- Displays password validation errors -->
             <p class="field-error" id="passwordError"></p>
+
           </div>
+
+          <!-- Contains the login submission button -->
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Log in</button>
+
+            <!-- Submits the login form for JavaScript processing -->
+            <button type="submit" class="btn btn-primary">
+              Log in
+            </button>
+
           </div>
+
         </form>
       </section>
 
+      <!-- ================= SAMPLE ACCOUNTS ================= -->
+      <!-- Displays sample login credentials for testing and marking -->
       <aside class="panel" aria-labelledby="sampleTitle">
+
         <h2 id="sampleTitle">Sample accounts</h2>
+
+        <!-- Explains that the accounts are for testing purposes -->
         <p class="hint">For marking and testing only.</p>
+
         <div class="table-wrap">
+
+          <!-- Table containing the available sample accounts -->
           <table>
-            <thead><tr><th scope="col">Role</th><th scope="col">Username</th><th scope="col">Password</th></tr></thead>
+
+            <!-- Table headings -->
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Username</th>
+                <th scope="col">Password</th>
+              </tr>
+            </thead>
+
+            <!-- Sample account information -->
             <tbody>
-              <tr><td>Administrator</td><td>admin</td><td>Admin@123</td></tr>
-              <tr><td>Teacher</td><td>teacher</td><td>Teach@123</td></tr>
-              <tr><td>Viewer</td><td>viewer</td><td>View@123</td></tr>
+
+              <!-- Administrator account -->
+              <tr>
+                <td>Administrator</td>
+                <td>admin</td>
+                <td>Admin@123</td>
+              </tr>
+
+              <!-- Teacher account -->
+              <tr>
+                <td>Teacher</td>
+                <td>teacher</td>
+                <td>Teach@123</td>
+              </tr>
+
+              <!-- Viewer account -->
+              <tr>
+                <td>Viewer</td>
+                <td>viewer</td>
+                <td>View@123</td>
+              </tr>
+
             </tbody>
           </table>
         </div>
       </aside>
+
     </div>
   </main>
 
+  <!-- ================= FOOTER SECTION ================= -->
+  <!-- Displays school contact information and project copyright -->
   <footer class="site-footer">
+
     <div class="container footer-inner">
-      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
-      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+
+      <!-- School name and physical address -->
+      <p>
+        Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica
+      </p>
+
+      <!-- Copyright information and project details -->
+      <p>
+        &copy;
+        <span id="year">2026</span>
+        CIT2011 Group Project, University of Technology, Jamaica
+      </p>
+
     </div>
   </footer>
 
+  <!--
+    Connects the external JavaScript file.
+    portal.js handles login form interactions,
+    validation and other portal functionality.
+  -->
   <script src="../js/portal.js"></script>
+
 </body>
 </html>
