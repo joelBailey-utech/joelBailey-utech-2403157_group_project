@@ -1817,17 +1817,7 @@ function setupViewerReportsPage() {
   drawReport();
 }
 
-// A small coloured bar for a percentage (red under 50, gold under 70, else green)
-function barHtml(percent) {
-  var width = Math.max(0, Math.min(100, percent));
-  var level = "";
-  if (width < 50) {
-    level = "low";
-  } else if (width < 70) {
-    level = "mid";
-  }
-  return '<span class="bar ' + level + '" role="img" aria-label="' + Math.round(width) + ' percent"><i style="width:' + width + '%"></i></span>';
-}
+
 
 // Show the chosen report for the chosen cohort
 function drawReport() {
@@ -1869,7 +1859,7 @@ function drawGradesReport(students) {
   }
 
   document.getElementById("reportHead").innerHTML =
-    '<tr><th scope="col">Student</th><th scope="col">Cohort</th><th scope="col">Subject</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Chart</th></tr>';
+    '<tr><th scope="col">Student</th><th scope="col">Cohort</th><th scope="col">Subject</th><th scope="col">Score</th><th scope="col">Grade</th></tr>';
 
   // Table rows, plus the total, highest and lowest score
   var bodyHtml = "";
