@@ -2,8 +2,7 @@
   Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
   CIT2011 Web Programming - Group Assignment
   Joel Bailey, 2403157, Friday 7-9
-
-  
+  [Member 2-5: add name, ID#, lab day/time]
   File: js/portal.js
 
   HOW THIS FILE IS ORGANISED (read it top to bottom)
@@ -1818,7 +1817,17 @@ function setupViewerReportsPage() {
   drawReport();
 }
 
-
+// A small coloured bar for a percentage (red under 50, gold under 70, else green)
+function barHtml(percent) {
+  var width = Math.max(0, Math.min(100, percent));
+  var level = "";
+  if (width < 50) {
+    level = "low";
+  } else if (width < 70) {
+    level = "mid";
+  }
+  return '<span class="bar ' + level + '" role="img" aria-label="' + Math.round(width) + ' percent"><i style="width:' + width + '%"></i></span>';
+}
 
 // Show the chosen report for the chosen cohort
 function drawReport() {
@@ -1860,7 +1869,7 @@ function drawGradesReport(students) {
   }
 
   document.getElementById("reportHead").innerHTML =
-    '<tr><th scope="col">Student</th><th scope="col">Cohort</th><th scope="col">Subject</th><th scope="col">Score</th><th scope="col">Grade</th></tr>';
+    '<tr><th scope="col">Student</th><th scope="col">Cohort</th><th scope="col">Subject</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Chart</th></tr>';
 
   // Table rows, plus the total, highest and lowest score
   var bodyHtml = "";
@@ -1986,5 +1995,5 @@ function startPage() {
   } else if (page === "reports") {
     setupViewerReportsPage();
   }
-  // Any other page (like index.html) needs no extra code.
+  
 }
