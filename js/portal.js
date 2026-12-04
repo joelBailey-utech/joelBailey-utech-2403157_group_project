@@ -5,17 +5,9 @@
   [Member 2-5: add name, ID#, lab day/time]
   File: js/portal.js
   Purpose: ALL portal JavaScript in one file. Sections, in order:
-    1. Storage      (was storage.js)       - DB, seed data, fee status rule
-    2. Auth         (was auth.js)          - login, logout, role guards
-    3. UI helpers   (was ui.js)            - shared helpers, page guard, nav
-    4. Shared parts (was main.js)          - menu, stats, notices, footer
-    5. Page code    (login, contact, about, students, grade-form,
-                     admin-grades, admin-dashboard, ledger, report-card,
-                     teacher-subjects, teacher-grades, viewer-search,
-                     viewer-reports)
-    6. Router                              - runs only the current page's code
-  Load this ONE file at the end of <body> on every page (the page guard in
-  section 3 reads document.body, so the body must already exist).
+
+     Router                              - runs only the current page's code
+
 */
 
 
