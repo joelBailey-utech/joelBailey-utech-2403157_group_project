@@ -166,6 +166,47 @@ function getFeeStatus(record) {
 
 DB.seed();
 
+  <!-- JAVASCRIPT FILES -->
+
+  <script src="../js/portal.js"></script>
+
+  <!-- TEACHER SEARCH FUNCTION -->
+
+  <script>
+
+    const staffFilter = document.getElementById("staffFilter");
+
+    const teacherRows = document.getElementById("teacherRows");
+
+    staffFilter.addEventListener("input", function () {
+
+      const searchValue = this.value.toLowerCase();
+
+      const rows = teacherRows.querySelectorAll("tr");
+
+      rows.forEach(function (row) {
+
+        const teacherInfo = row.textContent.toLowerCase();
+
+        if (teacherInfo.includes(searchValue)) {
+
+          row.style.display = "";
+
+        } else {
+
+          row.style.display = "none";
+
+        }
+
+      });
+
+    });
+
+
+    
+
+  </script>
+
 
 /* =====================================================================
    2. AUTH (login, logout, session, role guards)
