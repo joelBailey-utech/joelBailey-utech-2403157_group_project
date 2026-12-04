@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: index.html (public landing page)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official portal of Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica.">
+  <title>Windward Road Primary School | Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Global navigation header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a class="nav-login" id="navAuth" href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Institution banner -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">Formerly Windward Road Primary and Junior High School</p>
+          <h1 id="heroTitle">Learning, results and fees in one place.</h1>
+          <p>
+            Teachers record grades, the office manages student accounts, and
+            authorized staff can look up records, all from the Windward Road
+            Primary School portal.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="login.html">Log in to the portal</a>
+            <a class="btn btn-ghost" href="about.html">Read our story</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="School address">
+          <h2>Find us</h2>
+          <address>
+            143 Windward Rd<br>
+            Kingston, Jamaica
+          </address>
+          <p><a href="contact.html">Send the school a message</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live figures read from localStorage -->
+    <section class="stats container" aria-label="School at a glance">
+      <dl class="stat-grid" id="statGrid">
+        <div class="stat"><dt>Students enrolled</dt><dd id="statStudents">0</dd></div>
+        <div class="stat"><dt>Teachers</dt><dd id="statTeachers">0</dd></div>
+        <div class="stat"><dt>Subjects taught</dt><dd id="statSubjects">0</dd></div>
+        <div class="stat"><dt>Fees fully paid</dt><dd id="statPaid">0%</dd></div>
+      </dl>
+    </section>
+
+    <!-- Role entry points -->
+    <section class="container section" aria-labelledby="rolesTitle">
+      <h2 id="rolesTitle">Choose how you sign in</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Administrator</h3>
+          <p>Register students, manage the grades matrix and keep the fee ledger up to date.</p>
+          <a href="login.html?role=admin">Administrator login</a>
+        </article>
+        <article class="card">
+          <h3>Teacher</h3>
+          <p>Pick a subject, enter grades for the class and generate report cards.</p>
+          <a href="login.html?role=teacher">Teacher login</a>
+        </article>
+        <article class="card">
+          <h3>Authorized viewer</h3>
+          <p>Search profiles, grades and statements. Records here are read-only.</p>
+          <a href="login.html?role=viewer">Viewer login</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Announcements rendered by main.js -->
+    <section class="container section" aria-labelledby="newsTitle">
+      <h2 id="newsTitle">School notices</h2>
+      <ul class="notice-list" id="noticeList">
+        <li>Loading notices...</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: contact.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Windward Road Primary School</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="" data-roles="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a class="nav-login" id="navAuth" href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Contact the school</h1>
+        <p>Send a message to the school office. Fields marked required must be filled in.</p>
+      </div>
+    </section>
+
+    <div class="container section login-layout">
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Send a message</h2>
+        <div id="flash" class="flash" role="status" hidden></div>
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="fullName">Full name (required)</label>
+            <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="60"
+                   pattern="[A-Za-z][A-Za-z .'\-]{1,59}" autocomplete="name"
+                   title="Use letters, spaces, apostrophes, full stops or hyphens only.">
+            <p class="field-error" id="fullNameError"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email address (required)</label>
+            <input type="email" id="email" name="email" required
+                   pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}" autocomplete="email"
+                   title="Use a format like name@example.com.">
+            <p class="field-error" id="emailError"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="876-555-1234"
+                   pattern="(\+?1[\- ]?)?(876|658)[\- ]?[0-9]{3}[\- ]?[0-9]{4}" autocomplete="tel"
+                   title="Use a Jamaican number such as 876-555-1234.">
+            <p class="field-error" id="phoneError"></p>
+          </div>
+          <div class="field">
+            <label for="topic">Reason for contacting us (required)</label>
+            <select id="topic" name="topic" required>
+              <option value="">Choose a reason</option>
+              <option>Enrolment</option>
+              <option>Fees and payments</option>
+              <option>Grades and report cards</option>
+              <option>General question</option>
+            </select>
+            <p class="field-error" id="topicError"></p>
+          </div>
+          <div class="field">
+            <label for="message">Message (required)</label>
+            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="500"></textarea>
+            <p class="hint"><span id="counter">0</span> of 500 characters</p>
+            <p class="field-error" id="messageError"></p>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <button type="reset" class="btn btn-secondary" id="resetBtn">Clear form</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel" aria-labelledby="visitTitle">
+        <h2 id="visitTitle">Visit us</h2>
+        <address>Windward Road Primary School<br>143 Windward Rd<br>Kingston, Jamaica</address>
+        <p class="hint">Messages sent here are saved in this browser for the demo and shown to the administrator.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: admin/ledger.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial ledger | Windward Road Primary School</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../" data-roles="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../admin/dashboard.html">Dashboard</a></li>
+          <li><a href="../admin/students.html">Students</a></li>
+          <li><a href="../admin/grades.html">Grades</a></li>
+          <li><a href="../admin/ledger.html">Ledger</a></li>
+          <li><a href="../teacher/report-card.html">Report cards</a></li>
+          <li><a href="../viewer/search.html">Search</a></li>
+          <li><a href="../viewer/reports.html">Reports</a></li>
+          <li><a class="nav-login" id="navAuth" href="../login.html">Log out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Financial ledger</h1>
+        <p>Fee status updates as payments are recorded: Paid, Pending or Outstanding.</p>
+      </div>
+    </section>
+
+    <div class="container section">
+      <div id="flash" class="flash" role="status" hidden></div>
+
+      <section class="panel" aria-labelledby="ledgerTitle">
+        <h2 id="ledgerTitle">Fee ledger</h2>
+        <div class="summary-row" id="totals"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Student</th>
+                <th scope="col">Tuition</th>
+                <th scope="col">Paid</th>
+                <th scope="col">Balance</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="login-layout">
+        <section class="panel" aria-labelledby="payTitle">
+          <h2 id="payTitle">Record a payment</h2>
+          <form id="payForm" novalidate>
+            <div class="field">
+              <label for="payStudent">Student</label>
+              <select id="payStudent"></select>
+            </div>
+            <div class="field">
+              <label for="payAmount">Amount paid (J$)</label>
+              <input type="number" id="payAmount" min="0" step="0.01">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Record payment</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="tuiTitle">
+          <h2 id="tuiTitle">Set tuition</h2>
+          <form id="tuitionForm" novalidate>
+            <div class="field">
+              <label for="tuiStudent">Student</label>
+              <select id="tuiStudent"></select>
+            </div>
+            <div class="field">
+              <label for="tuiAmount">Tuition (J$)</label>
+              <input type="number" id="tuiAmount" min="0" step="0.01">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-secondary">Save tuition</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="txTitle">
+        <h2 id="txTitle">Recent payments</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Student</th>
+                <th scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="txRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../../js/portal.js"></script>
+
+</body>
+</html>

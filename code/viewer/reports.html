@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: viewer/reports.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | Windward Road Primary School</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../" data-roles="viewer,teacher,admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../viewer/search.html">Search</a></li>
+          <li><a href="../viewer/reports.html">Reports</a></li>
+          <li><a class="nav-login" id="navAuth" href="../login.html">Log out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Reports</h1>
+        <p>Filter grade and fee reports. The records shown here are static and cannot be edited.</p>
+      </div>
+    </section>
+
+    <div class="container section">
+      <p class="readonly-note">Read-only view. Use the filters to change what is shown.</p>
+      <section class="panel" aria-labelledby="filterTitle">
+        <h2 id="filterTitle">Report filters</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rType">Report</label>
+            <select id="rType">
+              <option value="grades">Grades report</option>
+              <option value="fees">Fee statement report</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rCohort">Cohort</label>
+            <select id="rCohort"></select>
+          </div>
+          <div class="field" id="subjectField">
+            <label for="rSubject">Subject</label>
+            <select id="rSubject"></select>
+          </div>
+          <div class="field" id="statusField" hidden>
+            <label for="rStatus">Fee status</label>
+            <select id="rStatus">
+              <option value="">All statuses</option>
+              <option>Paid</option>
+              <option>Pending</option>
+              <option>Outstanding</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-labelledby="outTitle">
+        <h2 id="outTitle">Results</h2>
+        <div class="summary-row" id="reportSummary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead id="reportHead"></thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+        </div>
+        <div class="form-actions no-print"><button type="button" class="btn btn-secondary" id="printBtn">Print report</button></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../../js/portal.js"></script>
+</body>
+</html>

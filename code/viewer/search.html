@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: viewer/search.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search records | Windward Road Primary School</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../" data-roles="viewer,teacher,admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../viewer/search.html">Search</a></li>
+          <li><a href="../viewer/reports.html">Reports</a></li>
+          <li><a class="nav-login" id="navAuth" href="../login.html">Log out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Search records</h1>
+        <p>Find a student to see their profile, grades and fee statement.</p>
+      </div>
+    </section>
+
+    <div class="container section">
+      <p class="readonly-note">This view is read-only. Records cannot be changed here.</p>
+      <section class="panel" aria-labelledby="findTitle">
+        <h2 id="findTitle">Find a student</h2>
+        <label for="q">Name, ID, cohort or guardian</label>
+        <input type="search" id="q" placeholder="For example: Grade 5 or S003">
+        <p class="hint" id="resultCount" aria-live="polite"></p>
+      </section>
+      <div class="result-list" id="results"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../../js/portal.js"></script>
+</body>
+</html>

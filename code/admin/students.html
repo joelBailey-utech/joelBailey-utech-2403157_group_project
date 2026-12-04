@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: admin/students.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student registry | Windward Road Primary School</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../" data-roles="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../admin/dashboard.html">Dashboard</a></li>
+          <li><a href="../admin/students.html">Students</a></li>
+          <li><a href="../admin/grades.html">Grades</a></li>
+          <li><a href="../admin/ledger.html">Ledger</a></li>
+          <li><a href="../teacher/report-card.html">Report cards</a></li>
+          <li><a href="../viewer/search.html">Search</a></li>
+          <li><a href="../viewer/reports.html">Reports</a></li>
+          <li><a class="nav-login" id="navAuth" href="../login.html">Log out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Student registry</h1>
+        <p>Register new students, update their details or remove them.</p>
+      </div>
+    </section>
+
+    <div class="container section">
+      <div id="flash" class="flash" role="status" hidden></div>
+
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Register a student</h2>
+        <form id="studentForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sName">Student name (required)</label>
+              <input type="text" id="sName" name="sName" required minlength="2" maxlength="60"
+                     pattern="[A-Za-z][A-Za-z .'\-]{1,59}" autocomplete="off">
+              <p class="field-error" id="sNameError"></p>
+            </div>
+            <div class="field">
+              <label for="sGuardian">Parent or guardian (required)</label>
+              <input type="text" id="sGuardian" name="sGuardian" required minlength="2" maxlength="60"
+                     pattern="[A-Za-z][A-Za-z .'\-]{1,59}" autocomplete="off">
+              <p class="field-error" id="sGuardianError"></p>
+            </div>
+            <div class="field">
+              <label for="sCohort">Cohort (required)</label>
+              <select id="sCohort" name="sCohort" required></select>
+              <p class="field-error" id="sCohortError"></p>
+            </div>
+            <div class="field">
+              <label for="sSemester">Semester (required)</label>
+              <select id="sSemester" name="sSemester" required></select>
+              <p class="field-error" id="sSemesterError"></p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Register student</button>
+            <button type="button" class="btn btn-secondary" id="cancelBtn" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="listTitle">
+        <h2 id="listTitle">Registered students</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fCohort">Filter by cohort</label>
+            <select id="fCohort"></select>
+          </div>
+          <div class="field">
+            <label for="fSemester">Filter by semester</label>
+            <select id="fSemester"></select>
+          </div>
+        </div>
+        <p class="hint" id="countText" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Cohort</th>
+                <th scope="col">Semester</th>
+                <th scope="col">Guardian</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../../js/portal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  CIT2011 Web Programming - Group Assignment
+  Members / ID# / Lab (day & time):
+    Joel Bailey, 2403157, Friday 7-9
+    [Member 2 name], [ID#], [day/time]
+    [Member 3 name], [ID#], [day/time]
+    [Member 4 name], [ID#], [day/time]
+    [Member 5 name], [ID#], [day/time]
+  File: admin/dashboard.html
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator dashboard | Windward Road Primary School</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body data-root="../" data-roles="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>Windward Road Primary School</strong>
+          <small>Kingston, Jamaica</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../admin/dashboard.html">Dashboard</a></li>
+          <li><a href="../admin/students.html">Students</a></li>
+          <li><a href="../admin/grades.html">Grades</a></li>
+          <li><a href="../admin/ledger.html">Ledger</a></li>
+          <li><a href="../teacher/report-card.html">Report cards</a></li>
+          <li><a href="../viewer/search.html">Search</a></li>
+          <li><a href="../viewer/reports.html">Reports</a></li>
+          <li><a class="nav-login" id="navAuth" href="../login.html">Log out</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Administrator dashboard</h1>
+        <p>Totals, shortcuts and the latest messages from the Contact Us page.</p>
+      </div>
+    </section>
+
+    <div class="container section">
+      <p id="welcome" class="hint"></p>
+      <dl class="dash-grid">
+        <div class="stat"><dt>Students enrolled</dt><dd id="dStudents">0</dd></div>
+        <div class="stat"><dt>Fees collected</dt><dd id="dCollected">J$0</dd></div>
+        <div class="stat"><dt>Fees still owed</dt><dd id="dBalance">J$0</dd></div>
+        <div class="stat"><dt>Messages received</dt><dd id="dMessages">0</dd></div>
+      </dl>
+
+      <div class="link-grid">
+        <a href="students.html">Student registry<span>Register, update and remove students.</span></a>
+        <a href="grades.html">Academic matrix<span>Enter grades for a whole cohort at once.</span></a>
+        <a href="ledger.html">Financial ledger<span>Record payments and adjust tuition.</span></a>
+      </div>
+
+      <section class="panel" aria-labelledby="msgTitle">
+        <h2 id="msgTitle">Latest messages</h2>
+        <ul class="notice-list" id="messageList">
+          <li>Loading messages...</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
+      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+    </div>
+  </footer>
+
+  <script src="../../js/portal.js"></script>
+
+</body>
+</html>
