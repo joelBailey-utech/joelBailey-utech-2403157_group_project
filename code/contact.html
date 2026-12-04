@@ -1,119 +1,350 @@
+
 <!DOCTYPE html>
 <!--
-  Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
+  Windward Road Primary School Portal
+  Address: 143 Windward Rd, Kingston, Jamaica
+
   CIT2011 Web Programming - Group Assignment
-  Members / ID# / Lab (day & time):
-    Joel Bailey, 2403157, Friday 7-9
-    [Member 2 name], [ID#], [day/time]
-    [Member 3 name], [ID#], [day/time]
-    [Member 4 name], [ID#], [day/time]
-    [Member 5 name], [ID#], [day/time]
+
+  Group Member:
+  Joel Bailey, 2403157, Friday 7-9
+
   File: contact.html
+  Purpose: Allows visitors to send messages and enquiries
+  to the school.
 -->
+
 <html lang="en">
+
 <head>
+  <!-- Defines the character encoding used by the webpage -->
   <meta charset="UTF-8">
+
+  <!-- Makes the webpage responsive on different screen sizes -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sets the title displayed on the browser tab -->
   <title>Contact Us | Windward Road Primary School</title>
+
+  <!-- Links the external CSS file for webpage styling -->
   <link rel="stylesheet" href="../css/style.css">
 </head>
+
+<!--
+  Body contains all visible webpage content.
+  data-root and data-roles are custom attributes
+  that JavaScript can access.
+-->
 <body data-root="" data-roles="">
+
+  <!-- Allows users to skip navigation -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <!-- ================= HEADER SECTION ================= -->
+  <!-- Contains the school branding and navigation menu -->
   <header class="site-header">
+
     <div class="container header-inner">
+
+      <!-- School logo and name; clicking returns to the homepage -->
       <a class="brand" href="index.html">
+
+        <!-- Displays the letter W as the school logo -->
         <span class="brand-mark" aria-hidden="true">W</span>
+
+        <!-- Displays the school name and location -->
         <span class="brand-text">
           <strong>Windward Road Primary School</strong>
           <small>Kingston, Jamaica</small>
         </span>
+
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+      <!-- Button used to open and close the navigation menu -->
+      <button class="menu-toggle" id="menuToggle"
+        aria-expanded="false" aria-controls="mainNav">
+        Menu
+      </button>
+
+      <!-- Main navigation links -->
       <nav id="mainNav" class="main-nav" aria-label="Main navigation">
         <ul>
+
+          <!-- Link to the homepage -->
           <li><a href="index.html">Home</a></li>
+
+          <!-- Link to the About Us page -->
           <li><a href="about.html">About Us</a></li>
+
+          <!-- Link to the Contact Us page -->
           <li><a href="contact.html">Contact Us</a></li>
-          <li><a class="nav-login" id="navAuth" href="login.html">Log in</a></li>
+
+          <!-- Link to the login page; JavaScript can update this link -->
+          <li>
+            <a class="nav-login" id="navAuth" href="login.html">
+              Log in
+            </a>
+          </li>
+
         </ul>
       </nav>
     </div>
   </header>
 
+  <!-- ================= MAIN CONTENT ================= -->
+  <!-- Contains the main content of the contact webpage -->
   <main id="main">
+
+    <!-- Displays the page heading and introductory message -->
     <section class="page-head">
       <div class="container">
+
+        <!-- Main heading of the contact page -->
         <h1>Contact the school</h1>
-        <p>Send a message to the school office. Fields marked required must be filled in.</p>
+
+        <!-- Instructions explaining how to use the contact form -->
+        <p>
+          Send a message to the school office.
+          Fields marked required must be filled in.
+        </p>
+
       </div>
     </section>
 
+    <!-- Container holding the contact form and school address -->
     <div class="container section login-layout">
+
+      <!-- ================= CONTACT FORM ================= -->
+      <!-- Panel containing the form used to send messages -->
       <section class="panel" aria-labelledby="formTitle">
+
         <h2 id="formTitle">Send a message</h2>
+
+        <!-- Displays form submission success or error messages -->
         <div id="flash" class="flash" role="status" hidden></div>
+
+        <!--
+          Contact form.
+          novalidate disables automatic browser validation
+          so JavaScript can handle the validation process.
+        -->
         <form id="contactForm" novalidate>
+
+          <!-- Full name input field -->
           <div class="field">
+
+            <!-- Label identifying the full name field -->
             <label for="fullName">Full name (required)</label>
-            <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="60"
-                   pattern="[A-Za-z][A-Za-z .'\-]{1,59}" autocomplete="name"
-                   title="Use letters, spaces, apostrophes, full stops or hyphens only.">
+
+            <!--
+              Accepts the visitor's full name.
+              minlength and maxlength control the number of characters.
+              pattern restricts the characters that can be entered.
+              autocomplete allows the browser to suggest the visitor's name.
+            -->
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              required
+              minlength="2"
+              maxlength="60"
+              pattern="[A-Za-z][A-Za-z .'\-]{1,59}"
+              autocomplete="name"
+              title="Use letters, spaces, apostrophes, full stops or hyphens only."
+            >
+
+            <!-- Displays full name validation errors -->
             <p class="field-error" id="fullNameError"></p>
+
           </div>
+
+          <!-- Email address input field -->
           <div class="field">
+
+            <!-- Label identifying the email field -->
             <label for="email">Email address (required)</label>
-            <input type="email" id="email" name="email" required
-                   pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}" autocomplete="email"
-                   title="Use a format like name@example.com.">
+
+            <!--
+              Accepts the visitor's email address.
+              type="email" identifies this as an email input.
+              required means the field cannot be left empty.
+              pattern checks that the email follows the specified format.
+            -->
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}"
+              autocomplete="email"
+              title="Use a format like name@example.com."
+            >
+
+            <!-- Displays email validation errors -->
             <p class="field-error" id="emailError"></p>
+
           </div>
+
+          <!-- Optional phone number input field -->
           <div class="field">
+
+            <!-- Label identifying the phone number field -->
             <label for="phone">Phone number (optional)</label>
-            <input type="tel" id="phone" name="phone" placeholder="876-555-1234"
-                   pattern="(\+?1[\- ]?)?(876|658)[\- ]?[0-9]{3}[\- ]?[0-9]{4}" autocomplete="tel"
-                   title="Use a Jamaican number such as 876-555-1234.">
+
+            <!--
+              Accepts the visitor's Jamaican phone number.
+              type="tel" identifies this as a telephone input.
+              placeholder provides an example of the expected format.
+              pattern checks for Jamaican 876 or 658 numbers.
+              The field is optional because it has no required attribute.
+            -->
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="876-555-1234"
+              pattern="(\+?1[\- ]?)?(876|658)[\- ]?[0-9]{3}[\- ]?[0-9]{4}"
+              autocomplete="tel"
+              title="Use a Jamaican number such as 876-555-1234."
+            >
+
+            <!-- Displays phone number validation errors -->
             <p class="field-error" id="phoneError"></p>
+
           </div>
+
+          <!-- Reason for contacting the school -->
           <div class="field">
+
+            <!-- Label identifying the topic selection field -->
             <label for="topic">Reason for contacting us (required)</label>
+
+            <!--
+              Dropdown menu allowing visitors to select
+              the reason for contacting the school.
+            -->
             <select id="topic" name="topic" required>
+
+              <!-- Default option displayed before a selection is made -->
               <option value="">Choose a reason</option>
+
+              <!-- Available reasons for contacting the school -->
               <option>Enrolment</option>
               <option>Fees and payments</option>
               <option>Grades and report cards</option>
               <option>General question</option>
+
             </select>
+
+            <!-- Displays topic validation errors -->
             <p class="field-error" id="topicError"></p>
+
           </div>
+
+          <!-- Message input field -->
           <div class="field">
+
+            <!-- Label identifying the message field -->
             <label for="message">Message (required)</label>
-            <textarea id="message" name="message" rows="6" required minlength="10" maxlength="500"></textarea>
-            <p class="hint"><span id="counter">0</span> of 500 characters</p>
+
+            <!--
+              Allows visitors to type their message.
+              rows="6" sets the initial height of the text area.
+              minlength requires at least 10 characters.
+              maxlength limits the message to 500 characters.
+            -->
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              minlength="10"
+              maxlength="500">
+            </textarea>
+
+            <!--
+              Character counter showing how many characters
+              the visitor has entered out of the 500-character limit.
+            -->
+            <p class="hint">
+              <span id="counter">0</span> of 500 characters
+            </p>
+
+            <!-- Displays message validation errors -->
             <p class="field-error" id="messageError"></p>
+
           </div>
+
+          <!-- ================= FORM BUTTONS ================= -->
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send message</button>
-            <button type="reset" class="btn btn-secondary" id="resetBtn">Clear form</button>
+
+            <!-- Submits the contact form for JavaScript processing -->
+            <button type="submit" class="btn btn-primary">
+              Send message
+            </button>
+
+            <!-- Clears the form fields when clicked -->
+            <button type="reset" class="btn btn-secondary" id="resetBtn">
+              Clear form
+            </button>
+
           </div>
+
         </form>
       </section>
 
+      <!-- ================= SCHOOL INFORMATION ================= -->
+      <!-- Additional information about visiting the school -->
       <aside class="panel" aria-labelledby="visitTitle">
+
         <h2 id="visitTitle">Visit us</h2>
-        <address>Windward Road Primary School<br>143 Windward Rd<br>Kingston, Jamaica</address>
-        <p class="hint">Messages sent here are saved in this browser for the demo and shown to the administrator.</p>
+
+        <!-- Displays the school's physical address -->
+        <address>
+          Windward Road Primary School<br>
+          143 Windward Rd<br>
+          Kingston, Jamaica
+        </address>
+
+        <!-- Explains how submitted messages are stored in the demo -->
+        <p class="hint">
+          Messages sent here are saved in this browser for the demo
+          and shown to the administrator.
+        </p>
+
       </aside>
+
     </div>
   </main>
 
+  <!-- ================= FOOTER SECTION ================= -->
+  <!-- Displays school information and project copyright -->
   <footer class="site-footer">
+
     <div class="container footer-inner">
-      <p>Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica</p>
-      <p>&copy; <span id="year">2026</span> CIT2011 Group Project, University of Technology, Jamaica</p>
+
+      <!-- School name and physical address -->
+      <p>
+        Windward Road Primary School, 143 Windward Rd, Kingston, Jamaica
+      </p>
+
+      <!-- Copyright information and project details -->
+      <p>
+        &copy;
+        <span id="year">2026</span>
+        CIT2011 Group Project, University of Technology, Jamaica
+      </p>
+
     </div>
   </footer>
 
+  <!--
+    Connects the external JavaScript file.
+    portal.js handles contact form validation,
+    character counting, message submission and other interactions.
+  -->
   <script src="../js/portal.js"></script>
+
 </body>
 </html>
