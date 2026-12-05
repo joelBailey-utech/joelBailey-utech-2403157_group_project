@@ -5,22 +5,7 @@
   [Member 2-5: add name, ID#, lab day/time]
   File: js/portal.js
 
-  HOW THIS FILE IS ORGANISED (read it top to bottom)
-    1. Settings        - names of the saved lists, school lists, tuition
-    2. Saving data     - functions that read and write localStorage
-    3. Sample data     - the students, teachers and grades loaded on first visit
-    4. Logging in      - login, logout and "who is signed in?"
-    5. Small helpers   - tiny functions used by many pages
-    6. Page guard      - sends visitors without the right role to login.html
-    7. Shared parts    - menu button, school figures, notices, footer year
-    8. Pages           - one section per page (login, contact, about, ...)
-    9. Start-up        - works out which page is open and runs its section
 
-  RULES USED IN THIS FILE
-    - Only simple if / else and for loops (no ? : shortcuts).
-    - Each job has its own function with a plain-English name.
-    - Event handlers are named functions, not functions written inline.
-    - Load this ONE file at the end of <body> on every page.
 */
 
 
