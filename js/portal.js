@@ -2,7 +2,7 @@
   Windward Road Primary School Portal - 143 Windward Rd, Kingston, Jamaica
   CIT2011 Web Programming - Group Assignment
   Joel Bailey, 2403157, Friday 7-9
-  [Member 2-5: add name, ID#, lab day/time]
+ 
   File: js/portal.js
 
 
